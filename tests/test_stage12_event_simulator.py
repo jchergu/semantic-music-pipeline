@@ -6,7 +6,7 @@ test_stage11_event_ingestion.py already does."""
 import sys
 import uuid
 from collections import Counter
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -23,6 +23,8 @@ from streaming.session_store import apply_schema, get_events  # noqa: E402
 from streaming.topics import create_topics  # noqa: E402
 
 SCRIPTS_DIR = ROOT / "platform" / "simulator" / "scripts"
+
+pytestmark = pytest.mark.integration
 
 
 @pytest.fixture(scope="module", autouse=True)

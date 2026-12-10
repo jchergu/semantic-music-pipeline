@@ -40,6 +40,8 @@ SAMPLE_RECS = [
      "similarity": 0.8449, "genre_sibling": False, "same_artist": False, "score": 0.8449},
 ]
 
+pytestmark = pytest.mark.integration
+
 
 @pytest.fixture(scope="module", autouse=True)
 def _ensure_topics():

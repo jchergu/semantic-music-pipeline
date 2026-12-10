@@ -23,6 +23,8 @@ from streaming.session_state import events_key, get_session_events, profile_key 
 from streaming.session_store import apply_schema, get_events, persist_event  # noqa: E402
 from streaming.topics import create_topics  # noqa: E402
 
+pytestmark = pytest.mark.integration
+
 
 @pytest.fixture(scope="module", autouse=True)
 def _ensure_topics():

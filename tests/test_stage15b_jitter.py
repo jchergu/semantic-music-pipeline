@@ -9,7 +9,7 @@ see docs/platform/stage15b-simulator-jitter-and-late-event-audit.md."""
 import random
 import sys
 import uuid
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -21,11 +21,13 @@ from simulator import cli as simulator_cli  # noqa: E402
 from simulator import events  # noqa: E402
 from streaming.config import PG_DSN  # noqa: E402
 from streaming.session_consumer import consume_and_cache_many  # noqa: E402
-from streaming.session_store import apply_schema, get_events  # noqa: E402
+from streaming.session_store import apply_schema  # noqa: E402
 from streaming.topics import create_topics  # noqa: E402
 
 SCRIPTS_DIR = ROOT / "platform" / "simulator" / "scripts"
 FLINK_WATERMARK_BOUND_SECONDS = 5.0  # Duration.of_seconds(5) in flink_session_profile_job.py
+
+pytestmark = pytest.mark.integration
 
 
 @pytest.fixture(scope="module", autouse=True)

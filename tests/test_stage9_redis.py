@@ -18,6 +18,8 @@ from streaming.topics import create_topics  # noqa: E402
 
 _redis = redis.Redis(host=REDIS_HOST, port=int(REDIS_PORT), decode_responses=True)
 
+pytestmark = pytest.mark.integration
+
 
 @pytest.fixture(scope="module", autouse=True)
 def _ensure_topics():

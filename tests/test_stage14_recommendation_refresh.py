@@ -4,11 +4,9 @@ behavior against the live stack, using the stage 12 simulator to produce
 real events."""
 import json
 import sys
-import time
 import uuid
 from pathlib import Path
 
-import psycopg2
 import pytest
 import redis as redis_lib
 
@@ -17,7 +15,7 @@ sys.path.insert(0, str(ROOT / "platform"))
 
 from simulator import events as sim_events  # noqa: E402
 from simulator import scripts_io  # noqa: E402
-from streaming.config import PG_DSN, REDIS_HOST, REDIS_PORT, RECS_REFRESH_GROUP_ID  # noqa: E402
+from streaming.config import REDIS_HOST, REDIS_PORT  # noqa: E402
 from streaming.recommendation_refresh import (  # noqa: E402
     connect_milvus,
     connect_postgres,
@@ -32,6 +30,8 @@ from streaming.session_state import profile_key, record_event, recs_key  # noqa:
 from streaming.topics import create_topics  # noqa: E402
 
 import httpx  # noqa: E402
+
+pytestmark = pytest.mark.integration
 
 
 @pytest.fixture(scope="module", autouse=True)

@@ -31,6 +31,8 @@ from streaming.session_state import live_tags_key, now_playing_key, proactive_su
 # this stack, same precondition every eval/8_2 test carries).
 RUNNING_EXAMPLE_TRACK_ID = 16
 
+pytestmark = pytest.mark.integration
+
 
 @pytest.fixture
 def redis_client():

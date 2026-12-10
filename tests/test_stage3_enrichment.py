@@ -1,5 +1,8 @@
 """Verifies the Stage 3 L2 enrichment: CLAP embeddings in Milvus, graph in Neo4j."""
+import pytest
 CLAP_EMBED_DIM = 512
+
+pytestmark = pytest.mark.integration
 
 
 def _track_row_count(pg_conn) -> int:

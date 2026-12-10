@@ -10,7 +10,6 @@ README.md gives: `8_1`/`8_2` are not valid Python identifiers, so pytest
 resolves same-named files across the two eval packages to the same module
 and silently collects only one of them.
 """
-import math
 import sys
 from importlib import import_module
 from pathlib import Path

@@ -29,6 +29,7 @@ def test_run_module_imports():
     import run  # noqa: F401
 
 
+@pytest.mark.integration
 def test_run_pipeline_smoke(tmp_path):
     import run
 

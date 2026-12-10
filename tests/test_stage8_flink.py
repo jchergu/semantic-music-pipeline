@@ -1,4 +1,5 @@
 """Verifies the Stage 8 Flink provisioning (JobManager + TaskManager) against the live cluster."""
+import pytest
 import os
 import time
 from pathlib import Path
@@ -10,6 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env")
 
 FLINK_JOBMANAGER_URL = f"http://localhost:{os.environ.get('FLINK_JOBMANAGER_WEBUI_PORT', '8081')}"
+
+pytestmark = pytest.mark.integration
 
 
 def test_jobmanager_rest_reachable():

@@ -85,6 +85,7 @@ def test_ranking_tie_breaks_deterministically_by_track_id():
 # --- integration test: full batch pipeline, live stack + live API subprocess ---
 
 
+@pytest.mark.integration
 def test_recommend_batch_writes_valid_rows(pg_conn, semantic_api_server):
     with pg_conn.cursor() as cur:
         cur.execute("SELECT id FROM tracks ORDER BY id LIMIT 1")
