@@ -22,6 +22,8 @@ from recommender import recommend as recommend_cli  # noqa: E402
 
 GOLDEN_TRACK_LIMIT = 3
 
+pytestmark = pytest.mark.integration
+
 
 @pytest.fixture(scope="module")
 def golden_tracks(pg_conn):

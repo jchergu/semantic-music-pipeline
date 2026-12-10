@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # Several modules read these at import time and crash without them.
+      # Dummy values: no test in this job talks to Postgres.
+      POSTGRES_DB: ci
+      POSTGRES_USER: ci
+      POSTGRES_PASSWORD: ci
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+
+      # Two steps on purpose: pymilvus==2.4.9 pins environs<=9.5.0, which
+      # conflicts with what the rest of the repo needs. See requirements-ci.txt.
+      - name: Install dependencies
+        run: |
+          pip install -r requirements-ci.txt
+          pip install -U environs
+
+      - name: Lint (ruff)
+        run: |
+          pip install ruff==0.17.6
+          ruff check .
+
+      - name: Unit tests (integration tests need the live stack and are skipped)
+        run: pytest -m "not integration"

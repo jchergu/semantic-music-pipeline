@@ -1,0 +1,7 @@
+# Deliberately minimal: syntax errors (E9) and pyflakes (F) only.
+# Do NOT run `ruff format` on the repo -- it would rewrite ~88 files.
+target-version = "py312"
+extend-exclude = ["build", "thesis_src", "platform/enrichment/.venv"]
+
+[lint]
+select = ["E9", "F"]

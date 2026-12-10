@@ -51,6 +51,7 @@ def session_id(redis_client):
     redis_client.delete(*[f"session:{sid}:{suffix}" for suffix in SESSION_KEY_SUFFIXES])
 
 
+@pytest.mark.integration
 def test_refresh_meta_key_is_canonical_and_distinct(session_id):
     """It was the one session key with no definition in session_state.py --
     built inline in recommendation_refresh.py -- which is how it came to be
@@ -61,6 +62,7 @@ def test_refresh_meta_key_is_canonical_and_distinct(session_id):
                 events_key(session_id)}) == 5
 
 
+@pytest.mark.integration
 def test_write_recs_sets_a_ttl(redis_client, session_id):
     recommendation_refresh._write_recs(redis_client, session_id, SAMPLE_RECS)
 
@@ -70,6 +72,7 @@ def test_write_recs_sets_a_ttl(redis_client, session_id):
     assert ttl <= DERIVED_TTL_SECONDS
 
 
+@pytest.mark.integration
 def test_derived_ttl_matches_the_raw_session_ttl(session_id):
     """One constant, not two: derived state is meaningless without the
     session it derives from."""
@@ -77,6 +80,7 @@ def test_derived_ttl_matches_the_raw_session_ttl(session_id):
     assert DERIVED_TTL_SECONDS == SESSION_TTL_SECONDS
 
 
+@pytest.mark.integration
 def test_expire_derived_applies_to_every_key_it_is_given(redis_client, session_id):
     from streaming.session_state import expire_derived
     redis_client.set(recs_key(session_id), "[]")
@@ -99,6 +103,7 @@ def test_flink_job_derived_ttl_matches_config():
     assert 'self._redis.expire(f"session:{key}:profile_meta", DERIVED_TTL_SECONDS)' in src
 
 
+@pytest.mark.integration
 def test_expired_raw_state_no_longer_makes_a_live_session_unknown(
     session_api_server, redis_client, session_id
 ):

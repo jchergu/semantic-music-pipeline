@@ -41,8 +41,7 @@ sys.path.insert(0, str(ROOT / "usecases" / "8_1_batch_reactive"))
 from recommender import context_builder  # noqa: E402
 from scoring import ranking  # noqa: E402
 from streaming.config import (  # noqa: E402
-    BOOTSTRAP_SERVERS, DERIVED_TTL_SECONDS, PG_DSN, RECS_REFRESH_GROUP_ID,
-    TOPIC_BEHAVIORAL_EVENTS,
+    BOOTSTRAP_SERVERS, DERIVED_TTL_SECONDS, PG_DSN, TOPIC_BEHAVIORAL_EVENTS,
 )
 from streaming.session_state import (  # noqa: E402
     expire_derived, get_session_events, profile_key, recs_key, refresh_meta_key,

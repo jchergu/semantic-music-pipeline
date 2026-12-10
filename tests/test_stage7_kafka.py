@@ -13,6 +13,8 @@ from streaming.consumer import consume_one  # noqa: E402
 from streaming.producer import produce  # noqa: E402
 from streaming.topics import create_topics  # noqa: E402
 
+pytestmark = pytest.mark.integration
+
 
 @pytest.fixture(scope="module", autouse=True)
 def _ensure_topics():

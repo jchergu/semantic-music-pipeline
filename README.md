@@ -1,5 +1,7 @@
 # Data-Driven Context-Aware Pipelining for Multimodal Music Systems
 
+[![CI](https://github.com/jchergu/semantic-music-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/jchergu/semantic-music-pipeline/actions/workflows/ci.yml)
+
 A Kappa-style, three-layer streaming/batch pipeline for music semantic
 enrichment and recommendation, built as part of a Master's thesis
 (University of Bologna). The repository is a shared **platform** (L1
@@ -30,8 +32,9 @@ coherence, catalog coverage, determinism, late-event handling, and two
 failure-injection scenarios). See `CLAUDE.md`'s stage docs table and
 `thesis/06-streaming-use-cases.md` §6.1 for the full write-up.
 
-215 automated tests pass across the whole repository (162 of them
-streaming-related, covering platform stages 7-16 and `eval/8_2`).
+223 automated tests cover the whole repository. 122 are unit tests that
+need no services and run in CI on every push and pull request; the other
+101 are marked `integration` and need the live docker-compose stack.
 
 ## Architecture
 
@@ -171,9 +174,12 @@ platform/enrichment/.venv/bin/python -m pip install -r usecases/8_1_batch_reacti
 platform/enrichment/.venv/bin/python -m pytest -v
 ```
 
-Runs all 215 tests — platform stages 2-4 and 7-16, 8.1's stages 5-6, and
-the `eval/8_1`/`eval/8_2` evaluation packs (162 of the 215 are
-streaming-related) — against the live stack. See CLAUDE.md's Commands
+Runs all 223 tests — platform stages 2-4 and 7-16, 8.1's stages 5-6, 8.3's
+demo slice, and the `eval/8_1`/`eval/8_2` evaluation packs — against the
+live stack. The 101 tests that need it carry the `integration` marker; the
+other 122 are what CI runs:
+`pytest -m "not integration"` (needs dummy `POSTGRES_DB`/`POSTGRES_USER`/
+`POSTGRES_PASSWORD` env vars if there is no `.env`). See CLAUDE.md's Commands
 section for the full per-stage test breakdown. The Semantic API test
 fixture launches its own subprocess on a free port, so nothing needs to be
 started manually first. To run only the platform tests (no use case):

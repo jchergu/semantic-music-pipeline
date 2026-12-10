@@ -11,6 +11,8 @@ from fastapi.testclient import TestClient  # noqa: E402
 
 from semantic_api.main import app  # noqa: E402
 
+pytestmark = pytest.mark.integration
+
 
 @pytest.fixture(scope="module")
 def client():

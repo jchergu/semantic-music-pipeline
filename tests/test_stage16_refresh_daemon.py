@@ -41,6 +41,8 @@ from streaming.topics import create_topics  # noqa: E402
 
 SESSION_KEY_SUFFIXES = ("events", "profile", "profile_meta", "recs", "refresh_meta")
 
+pytestmark = pytest.mark.integration
+
 
 @pytest.fixture(scope="module", autouse=True)
 def _ensure_topics():

@@ -1,5 +1,8 @@
 """Verifies the Stage 2 seed dataset: Postgres/MinIO parity and data sanity."""
+import pytest
 MINIO_BUCKET = "raw-tracks"
+
+pytestmark = pytest.mark.integration
 
 
 def _row_count(pg_conn) -> int:
